@@ -1,0 +1,569 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأمن العام - مدينة ثرونز</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/images/security-logo.png">
+    <style>
+        :root {
+            --primary-color: #0a192f;
+            --secondary-color: #112240;
+            --accent-color: #007bff;
+            --text-color: #e6f1ff;
+            --gold-color: #cca300;
+            --bg-black: #020c1b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        header {
+            background-color: rgba(2, 12, 27, 0.95);
+            padding: 15px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--secondary-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            height: 80px;
+            max-height: 100px;
+        }
+        .logo-area img.header-logo {
+            height: 80px;
+            max-height: 100px;
+            display: inline-block;
+        }
+
+        .hero-logo {
+            width: 260px;
+            max-width: 45%;
+            height: auto;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        /* hero background image (local) with blur + dark overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('assets/images/hero-bg.png');
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.04);
+            filter: blur(6px);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(2,12,27,0.6), rgba(2,12,27,0.6));
+            z-index: 1;
+        }
+
+        .hero > * { position: relative; z-index: 2; }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            max-width: 800px;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #ccd6f6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.4s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            background: transparent;
+        }
+
+        .btn-danger {
+            background: #d43f3f;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .small {
+            padding: 10px 20px;
+            font-size: 0.95rem;
+        }
+
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent-color);
+        }
+
+        .management-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: var(--secondary-color);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 300px;
+            border-bottom: 4px solid var(--accent-color);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        .card i { font-size: 3rem; color: var(--accent-color); margin-bottom: 20px; }
+
+        .laws-container {
+            background: var(--secondary-color);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .law-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-right: 4px solid var(--accent-color);
+            transition: 0.3s;
+        }
+
+        .law-item:hover { background: rgba(255,255,255,0.1); }
+
+        .warning-box {
+            background: #4a0000;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 1px solid #ff4d4d;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .req-card {
+            background: var(--primary-color);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .req-card i { color: var(--accent-color); }
+
+        .apply-form,
+        .stats-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--secondary-color);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .auth-card {
+            max-width: 760px;
+            width: 100%;
+            margin: 0 auto;
+            background: var(--secondary-color);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        label { display: block; margin-bottom: 8px; }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            border: 1px solid #233554;
+            color: white;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea { resize: vertical; }
+
+        .admin-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .login-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .login-message.success { background: rgba(0, 123, 255, 0.15); color: #a7d0ff; }
+        .login-message.error { background: rgba(255, 0, 0, 0.15); color: #ffb5b5; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stats-card {
+            text-align: center;
+        }
+
+        .stats-card h3 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .applicants-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 15px;
+        }
+
+        .applicant-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: 15px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .applicant-info {
+            display: grid;
+            gap: 8px;
+        }
+
+        .applicant-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .top-notice {
+            background: #0f5132;
+            color: #d1e7dd;
+            border: 1px solid #badbcc;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 10px 5%; }
+            nav ul { display: none; }
+            .hero h1 { font-size: 2rem; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area" style="justify-content: center; width: 100%; gap: 20px;">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#management">الإدارة</a></li>
+                <li><a href="#laws">القوانين</a></li>
+                <li><a href="#recruitment">التوظيف</a></li>
+                <li><a href="#statistics">الاحصائيات</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <img class="hero-logo" src="assets/images/unnamed.gif" alt="شعار الأمن العام">
+        <h1>منصة الأمن العام - مدينة ثرونز</h1>
+        <p style="margin-top: 15px; font-size: 1rem; color: #a2b7d7;">تم الإعداد من قبل سهم العتيبي</p>
+        <p style="margin-top: 25px;">الحفاظ على الأمن والاستقرار في المقاطعة ومنع الجريمة وضبط الخارجين عن القانون والتحقيق معهم وجمع الأدلة لتحقيق العدالة.</p>
+        <div class="cta-buttons">
+            <a href="#apply" class="btn btn-primary">تقديم طلب توظيف</a>
+            <a href="#laws" class="btn btn-outline">لوائح القوانين</a>
+            <a href="#management" class="btn btn-outline">الهيكل الإداري</a>
+        </div>
+    </section>
+
+    <section id="management">
+        <h2 class="section-title">القيادة العليا</h2>
+        <div class="management-grid">
+            <div class="card">
+                <i class="fas fa-user-shield"></i>
+                <h3>عقاب الشيباني</h3>
+                <p style="color: var(--gold-color);">قائد الأمن العام</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-user-tie"></i>
+                <h3>مشلاح بن شداد</h3>
+                <p style="color: var(--gold-color);">نائب قائد الأمن العام</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="laws" style="background-color: var(--bg-black);">
+        <h2 class="section-title">قوانين إدارة الشرطة</h2>
+        <div class="laws-container">
+            <div class="law-item">1. يجب على جميع منسوبي إدارة الدوريات الأمنية احترام جميع المواطنين.</div>
+            <div class="law-item">2. يمنع رفع السلاح الناري على المواطن بدون سبب مقنع.</div>
+            <div class="law-item">3. يمنع أخذ أي مواطن في موقع اشتباه إلى قسم الشرطة بدون دليل قاطع.</div>
+            <div class="law-item">4. يمنع سجن المواطن إلا بعد إثبات قاطع وسماع جميع أقواله.</div>
+            <div class="law-item">5. يمنع تفتيش أي مواطن إلا بعد ثبوت التهمة عليه.</div>
+            <div class="law-item">6. يسمح لرجل الأمن بتفتيش المواطن داخل مركز الشرطة أو في نقطة تفتيش فقط.</div>
+            <div class="law-item">7. يمنع تفتيش مركبة المواطن إلا بوجود بلاغ أو اشتباه واضح.</div>
+            <div class="law-item">8. لا يتم تحويل المخالفات المرورية العادية إلى توقيف إلا للضرورة.</div>
+            <div class="law-item">9. يمنع التحدث مع المواطنين بتكبر أو التدخل في شؤونهم.</div>
+            <div class="law-item">10. يمنع منعاً باتا إعطاء المواطنين أي غرض يخص إدارة الشرطة.</div>
+            <div class="law-item">11. وجوب استخدام مركبات الأوفرود عند ملاحقة مجرمين في مناطق جبلية.</div>
+            <div class="law-item">12. يمنع الصعود خلف المجرمين في الأوفرود بمركبات غير مخصصة.</div>
+            <div class="law-item">13. يسمح بإسقاط المجرم عند تهديده لرهينة بواسطة وحدة التدخل السريع فقط.</div>
+            <div class="law-item">14. مصادرة الأسلحة غير المسجلة والمسدسات التي رصاصها أقل من 80.</div>
+            <div class="law-item">15. يسمح بالصدم أثناء المطاردة وفق قوانين القيادة المعتمدة.</div>
+            <div class="law-item">16. يحق لرجل الأمن مخالفة أي وظيفة عند مخالفة اللوائح.</div>
+            <h3 style="margin-top: 40px; color: var(--accent-color);">قوانين المطاردة والصدم (PIT)</h3>
+            <div class="law-item">يمنع الصدم المباشر إلا إذا: السرعة أقل من 160، المطاردة استمرت +3 دقائق، وجود بلاغات سابقة، إبلاغ العمليات.</div>
+            <div class="warning-box">
+                <strong><i class="fas fa-exclamation-triangle"></i> تنبيه:</strong>
+                سيتم تطبيق العقوبات بشكل فوري على أي شخص يخالف هذه التعليمات من قبل الرقابة والتفتيش.
+            </div>
+        </div>
+    </section>
+
+    <section id="recruitment">
+        <h2 class="section-title">شروط الانضمام</h2>
+        <div class="requirements-grid">
+            <div class="req-card"><i class="fas fa-check-circle"></i> خبرة لا تقل عن 20.</div>
+            <div class="req-card"><i class="fas fa-check-circle"></i> العمر لا يقل عن 18 سنة.</div>
+            <div class="req-card"><i class="fas fa-check-circle"></i> مبلغ التأمين 150,000.</div>
+            <div class="req-card"><i class="fas fa-check-circle"></i> توفر جهاز راديو.</div>
+            <div class="req-card"><i class="fas fa-check-circle"></i> حسن السيرة والسلوك.</div>
+            <div class="req-card"><i class="fas fa-check-circle"></i> مرور 30 يوماً على آخر سجل رقابي.</div>
+            <div class="req-card"><i class="fas fa-check-circle"></i> حضور التدريب إلزامي.</div>
+            <div class="req-card"><i class="fas fa-check-circle"></i> الغياب عن التدريب = فصل مباشر.</div>
+        </div>
+    </section>
+
+    <section id="statistics">
+        <h2 class="section-title">الاحصائيات</h2>
+        <div class="admin-panel">
+            <div class="auth-card">
+                <h3 style="margin-bottom: 20px; text-align: center;">تسجيل دخول المشرف</h3>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label>اسم المستخدم</label>
+                        <input id="loginUsername" type="text" placeholder="أدخل اسم مستخدم عربي أو إنجليزي" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input id="loginPassword" type="password" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%">دخول</button>
+                    <div id="loginMessage" class="login-message hidden"></div>
+                </form>
+            </div>
+            <div id="statisticsContent" class="stats-card hidden">
+                <div id="topNotice" class="top-notice hidden">تم قبول طلبك</div>
+                <div class="stats-header">
+                    <div>
+                        <h3>مرحباً <span id="adminName">admin</span></h3>
+                        <p>يمكنك قبول أو رفض أو حذف المتقدمين</p>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-outline logout-btn">تسجيل خروج</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <h3 id="totalRequests">0</h3>
+                        <p>إجمالي المتقدمين</p>
+                    </div>
+                    <div class="stats-card">
+                        <h3 id="acceptedRequests">0</h3>
+                        <p>المقبولين</p>
+                    </div>
+                    <div class="stats-card">
+                        <h3 id="pendingRequests">0</h3>
+                        <p>المعلقة</p>
+                    </div>
+                </div>
+                <ul id="applicantsList" class="applicants-list"></ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="apply">
+        <h2 class="section-title">طلب انضمام جديد</h2>
+        <div class="apply-form">
+            <form id="recruitmentForm">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input id="applicantName" type="text" placeholder="أدخل اسمك الثلاثي" required>
+                </div>
+                <div class="form-row" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div class="form-group" style="flex: 1; min-width: 220px;">
+                        <label>العمر</label>
+                        <input id="applicantAge" type="number" placeholder="18+" required>
+                    </div>
+                    <div class="form-group" style="flex: 1; min-width: 220px;">
+                        <label>الخبرة</label>
+                        <input id="applicantExperience" type="text" placeholder="الخبرة" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fab fa-discord"></i> ايدي الدسكورد (Discord ID)</label>
+                    <input id="applicantDiscord" type="text" placeholder="1327693951712497859" required>
+                </div>
+                <div class="form-group">
+                    <label>لماذا ترغب في الانضمام للأمن العام؟</label>
+                    <textarea id="applicantReason" rows="4" placeholder="اكتب سبب رغبتك هنا..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%">إرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; background: var(--primary-color);">
+        <p>جميع الحقوق محفوظة للامن العام - مدينة ثرونز 2024</p>
+        <p>تم الاعداد من قبل سهم العتيبي</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
